@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>클랜 내전 운영 패키지 안내</title>
+<meta name="description" content="클랜 내전 운영에 필요한 도구 4종을 세팅해 드리는 패키지 안내입니다. LoL 클랜 '스쿼드'에서 활동 중인 클랜원 '맛동산장인 유미#Teana'의 개인 프로젝트이며, 스쿼드 클랜과는 무관한 개인 활동입니다.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="클랜 내전 운영 패키지 안내">
+<meta property="og:description" content="디스코드 내전봇·클랜 웹 대시보드·내전출석 대시보드·실시간 분석기. 초기 세팅비 0원 + 월 9.9만 원, 1개월 무료 파일럿 포함(검토 중).">
+<meta property="og:url" content="https://kjp1583-art.github.io/clan-ops-guide/">
+<meta property="og:image" content="https://kjp1583-art.github.io/clan-ops-guide/assets/pkg-web.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root {
+  --ground: #F6F7F9;
+  --card: #FFFFFF;
+  --fill: #F3F4F6;
+  --text: #111214;
+  --quiet: #6B7078;
+  --faint: #9AA0A8;
+  --key: #000000;
+  --on-key: #FFFFFF;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #101114;
+    --card: #1B1D22;
+    --fill: rgb(255 255 255 / .07);
+    --text: #F4F5F7;
+    --quiet: #B6BAC4;
+    --faint: #7E8490;
+    --key: #F4F5F7;
+    --on-key: #111214;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--text);
+  font-family: Pretendard, system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
+}
+h1, h2, h3, p, ul { margin: 0; }
+img { display: block; max-width: 100%; }
+
+.wrap {
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding:
+    30px
+    calc(18px + env(safe-area-inset-right))
+    calc(44px + env(safe-area-inset-bottom))
+    calc(18px + env(safe-area-inset-left));
+}
+
+/* ---------- Hero ---------- */
+.hero { padding: 0 4px; }
+h1 {
+  font-size: clamp(26px, 5.2vw, 36px);
+  line-height: 1.16;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.lead {
+  margin-top: 12px;
+  max-width: 720px;
+  font-size: clamp(15px, 1.8vw, 17px);
+  line-height: 1.6;
+  color: var(--quiet);
+}
+
+/* ---------- Cards ---------- */
+.card { background: var(--card); border-radius: 20px; }
+
+.notice {
+  margin-top: 20px;
+  padding: 16px 20px;
+}
+.notice-title { font-size: 16px; font-weight: 800; letter-spacing: -0.01em; }
+.notice-body { margin-top: 4px; font-size: 14px; color: var(--quiet); }
+
+.top-grid {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+@media (min-width: 760px) {
+  .top-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.terms, .survey { padding: 20px; display: flex; flex-direction: column; }
+.card-title { font-size: 18px; font-weight: 800; letter-spacing: -0.01em; }
+
+.figs {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.fig-box {
+  background: var(--fill);
+  border-radius: 12px;
+  padding: 14px 14px 12px;
+  min-width: 0;
+}
+.fig {
+  display: block;
+  font-size: clamp(28px, 5.4vw, 34px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.unit {
+  margin-left: 3px;
+  font-size: 0.6em;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: var(--quiet);
+}
+.cap { display: block; margin-top: 4px; font-size: 12.5px; color: var(--quiet); }
+.pilot { margin-top: 14px; font-size: 15px; font-weight: 700; line-height: 1.45; }
+.footnote { margin-top: 8px; font-size: 12.5px; line-height: 1.5; color: var(--quiet); }
+
+.survey-desc { margin-top: 6px; font-size: 14px; line-height: 1.55; color: var(--quiet); }
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  margin-top: 16px;
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: var(--key);
+  color: var(--on-key);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+  text-align: center;
+  text-decoration: none;
+  transition: transform 120ms ease-out, opacity 120ms ease-out;
+}
+.btn:active { transform: scale(.97); opacity: .9; }
+.btn:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
+
+.meta { margin-top: 10px; font-size: 13px; color: var(--quiet); }
+
+/* ---------- Tools ---------- */
+.tools-sec { margin-top: 30px; }
+.sec-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  padding: 0 4px;
+}
+.sec-head h2 { font-size: 21px; font-weight: 800; letter-spacing: -0.01em; }
+.sec-sub { margin-left: 4px; font-size: 15px; font-weight: 600; color: var(--quiet); }
+.hint { font-size: 12.5px; color: var(--quiet); }
+
+.tools {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+@media (min-width: 760px) {
+  .tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.tool { padding: 20px; display: flex; flex-direction: column; min-width: 0; }
+.tool h3 { font-size: 18px; font-weight: 800; letter-spacing: -0.01em; }
+.tool-desc { margin-top: 4px; font-size: 15px; font-weight: 500; line-height: 1.5; }
+
+.zoom {
+  appearance: none;
+  -webkit-appearance: none;
+  display: block;
+  width: 100%;
+  margin: 14px 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--fill);
+  cursor: zoom-in;
+  font: inherit;
+  transition: transform 120ms ease-out;
+}
+.zoom:active { transform: scale(.985); }
+.zoom:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
+.zoom img { width: 100%; height: auto; aspect-ratio: 16 / 10; }
+
+.feats {
+  margin-top: 14px;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.feats li {
+  position: relative;
+  padding-left: 13px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--quiet);
+}
+.feats li::before {
+  content: "";
+  position: absolute;
+  left: 1px;
+  top: .62em;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--faint);
+}
+.tool-note {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--fill);
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--quiet);
+}
+
+/* ---------- Closing ---------- */
+.closing { margin-top: 30px; padding: 22px 20px; }
+.closing h2 { font-size: 19px; font-weight: 800; letter-spacing: -0.01em; text-wrap: balance; }
+.closing p { margin-top: 6px; font-size: 14px; line-height: 1.6; color: var(--quiet); }
+.closing .btn { margin-top: 18px; }
+
+.foot { margin-top: 22px; padding: 0 4px; }
+.foot p { font-size: 12.5px; line-height: 1.55; color: var(--quiet); }
+
+/* ---------- Lightbox ---------- */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding:
+    max(14px, env(safe-area-inset-top))
+    max(10px, env(safe-area-inset-right))
+    max(14px, env(safe-area-inset-bottom))
+    max(10px, env(safe-area-inset-left));
+  background: rgb(0 0 0 / .94);
+}
+.lightbox[hidden] { display: none; }
+.lightbox img {
+  width: auto;
+  max-width: 100%;
+  max-height: calc(100vh - 110px);
+  max-height: calc(100dvh - 110px);
+  border-radius: 10px;
+  object-fit: contain;
+}
+@media (orientation: portrait) and (max-width: 700px) {
+  .lightbox img {
+    width: min(100dvh, 160vw);
+    max-width: none;
+    max-height: none;
+    transform: rotate(90deg);
+    margin: 38vw 0;
+  }
+}
+.lb-close {
+  appearance: none;
+  -webkit-appearance: none;
+  min-height: 44px;
+  min-width: 96px;
+  margin-top: 12px;
+  padding: 10px 22px;
+  border: 0;
+  border-radius: 999px;
+  background: #FFFFFF;
+  color: #111214;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.lb-close:active { transform: scale(.97); }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn, .zoom { transition: none; }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="hero">
+    <h1>클랜 내전 운영 패키지 안내</h1>
+    <p class="lead">클랜 내전 운영에 필요한 도구 4종을 세팅해 드리는 패키지입니다. 지금은 다른 클랜에도 제공할지 검토하며 운영진분들의 의견을 받고 있습니다.</p>
+  </header>
+
+  <section class="card notice" aria-label="개인 활동 안내">
+    <p class="notice-title">스쿼드 클랜과는 무관한 개인 활동입니다</p>
+    <p class="notice-body">LoL 클랜 '스쿼드'에서 활동 중인 클랜원 '맛동산장인 유미#Teana'의 개인 프로젝트이며, 스쿼드 클랜의 공식 서비스가 아닙니다.</p>
+  </section>
+
+  <div class="top-grid">
+    <section class="card terms" aria-labelledby="terms-title">
+      <h2 class="card-title" id="terms-title">검토 중인 조건</h2>
+      <div class="figs">
+        <div class="fig-box">
+          <span class="fig">0<span class="unit">원</span></span>
+          <span class="cap">초기 세팅비</span>
+        </div>
+        <div class="fig-box">
+          <span class="fig">9.9<span class="unit">만 원</span></span>
+          <span class="cap">월 이용료</span>
+        </div>
+      </div>
+      <p class="pilot">1개월 무료 파일럿(시범 사용) 포함</p>
+      <p class="footnote">현재 검토 중인 조건이며, 최종 확정 전까지 달라질 수 있습니다.</p>
+    </section>
+
+    <section class="card survey" aria-labelledby="survey-title">
+      <h2 class="card-title" id="survey-title">수요조사 설문</h2>
+      <p class="survey-desc">클랜 운영진분들의 의견을 설문으로 듣고 있습니다.</p>
+      <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSd1nsPrBY_T3U7ahOakPYsOwwXqrztGShlTQHMYFtHlKozySw/viewform">수요조사 설문 바로가기</a>
+      <p class="meta">Google Form · 3~5분 · 5문항 · 로그인 불필요</p>
+      <p class="footnote">설문에 연락처를 남겨 주신 분께 1개월 무료 파일럿(시범 사용) 안내를 드립니다.</p>
+    </section>
+  </div>
+
+  <section class="tools-sec" aria-labelledby="tools-title">
+    <div class="sec-head">
+      <h2 id="tools-title">패키지 구성 <span class="sec-sub">4종</span></h2>
+      <p class="hint">이미지를 누르면 크게 볼 수 있습니다</p>
+    </div>
+    <div class="tools">
+      <article class="card tool">
+        <h3>디스코드 내전봇</h3>
+        <p class="tool-desc">자동 팀 밸런싱·내전 생성·승패 기록</p>
+        <button class="zoom" type="button" aria-label="디스코드 내전봇 소개 이미지 크게 보기">
+          <img src="assets/pkg-bot.png" width="1600" height="1000" alt="디스코드 내전봇 소개 이미지 — 자동 조 편성, 승부예측, 포인트 상점 예시" loading="lazy">
+        </button>
+        <ul class="feats">
+          <li>내전 시작 전 모인 인원을 두 조로 자동 편성</li>
+          <li>주·부 포지션과 내부티어·전적 점수로 두 조 전력 균형 배분</li>
+          <li>경기 시작과 동시에 승부예측 자동 개장, 적중 시 포인트 2배 정산</li>
+          <li>내전 1판당 1포인트 적립, 클랜 포인트 상점·뽑기·칭호 교환</li>
+        </ul>
+      </article>
+
+      <article class="card tool">
+        <h3>클랜 웹 대시보드</h3>
+        <p class="tool-desc">랭킹·승률·KDA·개인 전적·매치 히스토리</p>
+        <button class="zoom" type="button" aria-label="클랜 웹 대시보드 소개 이미지 크게 보기">
+          <img src="assets/pkg-web.png" width="1600" height="1000" alt="클랜 웹 대시보드 소개 이미지 — 내전 기록, 랭킹, 경기 리캡 화면" loading="lazy">
+        </button>
+        <ul class="feats">
+          <li>닉네임만 입력하면 개인 전적·승률·KDA·MVP 바로 조회</li>
+          <li>내부티어·랭킹, 명예의 전당·최강 12인</li>
+          <li>경기 상세 리캡 — 챔피언·스펠·룬·템트리·타임라인</li>
+          <li>주간스쿼드·클랜일정 등 클랜 콘텐츠를 한 페이지에</li>
+        </ul>
+      </article>
+
+      <article class="card tool">
+        <h3>웹 내전출석 대시보드</h3>
+        <p class="tool-desc">참여율·출석 현황 자동 집계</p>
+        <button class="zoom" type="button" aria-label="웹 내전출석 대시보드 소개 이미지 크게 보기">
+          <img src="assets/pkg-web-attendance.png" width="1600" height="1000" alt="웹 내전출석 대시보드 소개 이미지 — 대기 명단, 호출 확정, 진행 중 내전 현황" loading="lazy">
+        </button>
+        <ul class="feats">
+          <li>디스코드 #내전출석 채팅 출석을 봇이 읽어 대기 명단을 2초마다 자동 갱신</li>
+          <li>호출 확정·@멘션·명단 정리, 웹에서 누르는 출석·취소 버튼</li>
+          <li>포지션·내부티어 표기로 누가 오는지 바로 확인</li>
+          <li>진행 중 내전 현황(블루·레드 편성, 막판 체크)을 한 화면에</li>
+        </ul>
+      </article>
+
+      <article class="card tool">
+        <h3>데스크톱 실시간 분석기</h3>
+        <p class="tool-desc">밴픽 추천·상대 전적·시너지·상성 분석</p>
+        <button class="zoom" type="button" aria-label="데스크톱 실시간 분석기 소개 이미지 크게 보기">
+          <img src="assets/pkg-analyzer.png" width="1600" height="1000" alt="데스크톱 실시간 분석기 소개 이미지 — 포지션 배정, 예상 승률, 밴픽 추천" loading="lazy">
+        </button>
+        <ul class="feats">
+          <li>포지션 배정과 팀·라인별 예상 승률</li>
+          <li>밴·픽 추천, 상성·조합 시너지, 적 팀 간판 상성 경고</li>
+          <li>대기실 분석 — 10명 멤버 카드, 라인 전투력 레이더, 최근 10판 흐름</li>
+          <li>PC 설치형 프로그램(squad_analyzer.exe)으로 동작</li>
+        </ul>
+        <p class="tool-note">이 분석기는 Riot API 상용 정책 확인 결과에 따라 패키지 포함 여부가 정해집니다.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="card closing" aria-labelledby="closing-title">
+    <h2 id="closing-title">운영진분들의 의견을 듣고 있습니다</h2>
+    <p>스쿼드 내전 운영에 직접 만들어 써 온 도구들을 다른 클랜에도 세팅해 드릴 수 있을지 검토 중입니다. 3~5분이면 끝나는 설문으로 응답해 주시면 됩니다.</p>
+    <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSd1nsPrBY_T3U7ahOakPYsOwwXqrztGShlTQHMYFtHlKozySw/viewform">수요조사 설문 바로가기</a>
+    <p class="meta">Google Form · 3~5분 · 5문항 · 로그인 불필요</p>
+    <p class="footnote">설문에 연락처를 남겨 주신 분께 1개월 무료 파일럿(시범 사용) 안내를 드립니다.</p>
+  </section>
+
+  <footer class="foot">
+    <p>이 페이지는 LoL 클랜 '스쿼드'에서 활동 중인 클랜원 '맛동산장인 유미#Teana'의 개인 프로젝트 안내이며, 스쿼드 클랜과는 무관한 개인 활동입니다.</p>
+  </footer>
+</main>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="이미지 크게 보기" hidden>
+  <img id="lb-img" src="" alt="">
+  <button class="lb-close" id="lb-close" type="button">닫기</button>
+</div>
+
+<script>
+(function () {
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lb-img');
+  var lbClose = document.getElementById('lb-close');
+
+  function open(img) {
+    lbImg.src = img.currentSrc || img.src;
+    lbImg.alt = img.alt;
+    lb.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+  function close() {
+    lb.hidden = true;
+    lbImg.removeAttribute('src');
+    document.body.style.overflow = '';
+  }
+
+  var buttons = document.querySelectorAll('.zoom');
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].addEventListener('click', function () {
+      open(this.querySelector('img'));
+    });
+  }
+  lbClose.addEventListener('click', close);
+  lb.addEventListener('click', function (e) {
+    if (e.target === lb) close();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !lb.hidden) close();
+  });
+})();
+</script>
+</body>
+</html>
